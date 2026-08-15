@@ -1,16 +1,47 @@
 const express = require("express");
-
+const userModel = require("../models/user.model");
 const app = express();
 const port = 8000;
 
-app.get("/home", (req, res) => {
-  res.send("<h1>Home Page</h1>").status(200);
+app.use(express.json());
+
+// Puxar usuários
+app.get("/users", async (req, res) => {
+  try {
+    const users = await userModel.find();
+    res.json(users).status(200);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
 });
 
-app.get("/users", (req, res) => {
-  res.send("<h1>Users Page</h1>").status(200);
+app.get("/users/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const users = await userModel.findById(id);
+    console.log(id);
+    console.log(users);
+    res
+      .json(
+        users.length > 0 ? users : { message: `User with ID ${id} not found` },
+      )
+      .status(200);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
 });
 
+// Criar usuário
+app.post("/users", async (req, res) => {
+  try {
+    const user = await userModel.create(req.body);
+    res.status(201).json(user);
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
+});
+
+// Abrindo servidor
 app.listen(port, () => {
   console.log(`Server running at http://localhost:${port}`);
 });
