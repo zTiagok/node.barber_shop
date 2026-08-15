@@ -1,0 +1,26 @@
+{
+  "name": "node.barber_shop",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/zTiagok/node.barber_shop#readme",
+  "bugs": {
+    "url": "https://github.com/zTiagok/node.barber_shop/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zTiagok/node.barber_shop.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon index.js"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
