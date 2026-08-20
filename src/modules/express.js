@@ -5,7 +5,7 @@ const port = 8000;
 
 app.use(express.json());
 
-// Puxar usuários
+// Pegar usuários
 app.get("/users", async (req, res) => {
   try {
     const users = await userModel.find();
@@ -15,6 +15,7 @@ app.get("/users", async (req, res) => {
   }
 });
 
+// Pegar usuário por ID
 app.get("/users/:id", async (req, res) => {
   try {
     const { id } = req.params;
@@ -22,9 +23,7 @@ app.get("/users/:id", async (req, res) => {
     console.log(id);
     console.log(users);
     res
-      .json(
-        users.length > 0 ? users : { message: `User with ID ${id} not found` },
-      )
+      .json(users != null ? users : { message: `User with ID ${id} not found` })
       .status(200);
   } catch (error) {
     res.status(500).json({ error: error.message });
@@ -36,6 +35,22 @@ app.post("/users", async (req, res) => {
   try {
     const user = await userModel.create(req.body);
     res.status(201).json(user);
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
+});
+
+// Atualizar usuário por ID
+app.patch("/users/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { body } = req;
+
+    const user = await userModel.findByIdAndUpdate(id, body, {
+      returnDocument: "after",
+    });
+
+    res.status(200).json(user);
   } catch (error) {
     res.status(400).json({ error: error.message });
   }
