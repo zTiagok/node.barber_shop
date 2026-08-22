@@ -58,7 +58,6 @@ app.patch("/users/:id", async (req, res) => {
 // Deletar usuário por ID
 app.delete("/users/:id", async (req, res) => {
   try {
-    console.log("OK");
     const { id } = req.params;
 
     const user = await userModel.findByIdAndDelete(id, req.body, {
